@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Schema;
+use App\Support\TableCheck;
 use App\Models\Settings;
 use App\Models\Paystack;
 use App\Models\SettingsCont;
@@ -29,7 +30,7 @@ class SettingsServiceProvider extends ServiceProvider
     {
         // Never let a missing/unreachable database break boot (artisan, migrations).
         try {
-            if (!Schema::hasTable('settings')) {
+            if (!TableCheck::has('settings')) {
                 return;
             }
 
@@ -39,8 +40,8 @@ class SettingsServiceProvider extends ServiceProvider
                 return;
             }
 
-            $paystack = Schema::hasTable('paystacks') ? Paystack::where('id', '1')->first() : null;
-            $settings2 = Schema::hasTable('settings_conts') ? SettingsCont::find(1) : null;
+            $paystack = TableCheck::has('paystacks') ? Paystack::where('id', '1')->first() : null;
+            $settings2 = TableCheck::has('settings_conts') ? SettingsCont::find(1) : null;
         } catch (\Throwable $e) {
             report($e);
             return;

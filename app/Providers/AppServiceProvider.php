@@ -6,6 +6,7 @@ use League\Flysystem\Filesystem;
 use League\Flysystem\Sftp\SftpAdapter;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Schema;
+use App\Support\TableCheck;
 use App\Models\Settings;
 use App\Models\SettingsCont;
 use App\Models\TermsPrivacy;
@@ -43,9 +44,9 @@ class AppServiceProvider extends ServiceProvider
         // and when the database is unreachable, so artisan commands still run)
         $settings = $terms = $moreset = null;
         try {
-            $settings = Schema::hasTable('settings') ? Settings::where('id', '1')->first() : null;
-            $terms = Schema::hasTable('terms_privacies') ? TermsPrivacy::find(1) : null;
-            $moreset = Schema::hasTable('settings_conts') ? SettingsCont::find(1) : null;
+            $settings = TableCheck::has('settings') ? Settings::where('id', '1')->first() : null;
+            $terms = TableCheck::has('terms_privacies') ? TermsPrivacy::find(1) : null;
+            $moreset = TableCheck::has('settings_conts') ? SettingsCont::find(1) : null;
         } catch (\Throwable $e) {
             report($e);
         }
